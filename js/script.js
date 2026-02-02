@@ -408,3 +408,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("scroll", updateProgress);
 });
+
+// ===================================
+// LOADING SPINNER LOGIC
+// ===================================
+
+const loadingOverlay = document.getElementById("loadingOverlay");
+
+// Sahifa yuklanganda loading-ni yashirish
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    loadingOverlay.classList.add("hidden");
+  }, 600);
+});
+
+// Sahifalar o'rtasida o'tishda loading ko'rsatish
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+
+  // Agar link bo'lsa va sahifaga o'tish bo'lsa
+  if (link && link.getAttribute("href")) {
+    const href = link.getAttribute("href");
+
+    // Barcha pages/ linklarida loading ko'rsatish
+    if (
+      href &&
+      href.includes("./pages/") &&
+      !href.startsWith("#") &&
+      !href.includes("javascript:")
+    ) {
+      // Loading-ni ko'rsatish
+      loadingOverlay.classList.remove("hidden");
+    }
+
+    // Index.html linklarida ham (home sahifasi)
+    if (href === "index.html" || href === "/") {
+      loadingOverlay.classList.remove("hidden");
+    }
+  }
+});
+
+// Brauzer orqaga/oldinga borayotganda loading ko'rsatish
+window.addEventListener("beforeunload", () => {
+  if (loadingOverlay) {
+    loadingOverlay.classList.remove("hidden");
+  }
+});
