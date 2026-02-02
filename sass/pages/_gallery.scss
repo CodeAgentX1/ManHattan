@@ -1,0 +1,139 @@
+// 1. O'zgaruvchilar
+$gold: #ff6b00;
+$dark-bg: #0f0a08;
+$transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+
+// 2. Galereya Section
+.gallery-section {
+  background-color: $dark-bg;
+  padding: 80px 0;
+  color: #fff;
+  width: 100%;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 50px;
+
+    .badge {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin: 0;
+    }
+  }
+
+  // GRID TIZIMI - Mana shu yerda sening muammong yechiladi
+  .gallery-grid {
+    display: grid;
+    // Desktopda 4 ta ustun, lekin 200px gacha kichrayish imkoniyati bilan
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 15px;
+    width: 100%;
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1 / 1; // Doim kvadrat
+      overflow: hidden;
+      border-radius: 4px; // Bir oz yumshoqlik
+      cursor: pointer;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: $transition-smooth;
+      }
+
+      // Hover bo'lgandagi Overlay (1-rasmdagidek)
+      .overlay {
+        position: absolute;
+        inset: 0; // top, left, right, bottom: 0
+        background: rgba(0, 0, 0, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: $transition-smooth;
+        backdrop-filter: blur(4px);
+
+        .zoom-icon {
+          width: 50px;
+          height: 50px;
+          border: 2px solid $gold;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: $gold;
+          font-size: 30px;
+          font-weight: 300;
+          transform: scale(0.6) rotate(-45deg);
+          transition: $transition-smooth;
+
+          // Plyus belgisining o'zi
+          &::after {
+            content: "+";
+          }
+        }
+      }
+
+      // WOOOOW HOVER EFFEKTI
+      &:hover {
+        img {
+          transform: scale(1.1);
+        }
+
+        .overlay {
+          opacity: 1;
+
+          .zoom-icon {
+            transform: scale(1) rotate(0deg);
+            box-shadow: 0 0 25px rgba($gold, 0.5);
+          }
+        }
+      }
+    }
+  }
+}
+
+// 3. FULL MOBILE OPTIMIZATION
+// 350px dan pastda rasmlar kichrayib borishi uchun
+@media (max-width: 600px) {
+  .gallery-grid {
+    // Mobilda 2 ta ustun bo'lishi va ekran kichrayganda ular ham proporsional kichrayishi
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .gallery-section {
+    padding: 40px 0;
+
+    .container {
+      padding: 0 10px;
+    }
+
+    .gallery-grid {
+      // Juda kichik ekranlarda (masalan iPhone SE) ham rasmlar buzilmaydi
+      gap: 5px;
+    }
+  }
+}

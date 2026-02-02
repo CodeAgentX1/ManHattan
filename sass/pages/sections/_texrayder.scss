@@ -1,0 +1,222 @@
+// 1. O'zgaruvchilar - Loyihaning "qoni"
+$accent: #ff4d00;
+$dark: #1a0a05;
+$text-gray: #b3a29d;
+$transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+// 2. Section Asosiy Stili
+.tech-rider {
+  background-color: $dark;
+  padding: 80px 0;
+  color: #fff;
+  overflow: hidden;
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 60px;
+
+    .tech-rider__badge {
+      display: inline-block;
+      background: #fff;
+      color: #000;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tech-rider__title {
+      font-size: clamp(36px, 10vw, 64px);
+      font-weight: 900;
+      margin-top: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+  }
+
+  // Grid tizimi - Mana shu joyi responsivni hal qiladi
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: start;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr; // Planshetda 1 ustun
+      gap: 60px;
+    }
+  }
+
+  // --- Accordion Taraf ---
+  &__accordion {
+    width: 100%;
+  }
+
+  // --- Jamoa (Team) Taraf ---
+  &__team {
+    .team-title {
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); // Desktopda 2 ta rasm yonma-yon
+      gap: 20px;
+
+      @media (max-width: 600px) {
+        grid-template-columns: 1fr; // Mobil telefonda 1 ta rasm
+      }
+    }
+  }
+}
+
+// 3. Accordion Komponenti
+.accordion-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 8px;
+  transition: $transition;
+
+  &__header {
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 800;
+    text-transform: uppercase;
+
+    .chevron {
+      width: 12px;
+      height: 12px;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(45deg);
+      transition: $transition;
+    }
+  }
+
+  &__body {
+    max-height: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.5s ease-out,
+      padding 0.3s ease;
+    padding: 0 25px;
+    background: rgba(0, 0, 0, 0.2);
+
+    ul {
+      list-style: none;
+      padding: 20px 0;
+      li {
+        margin-bottom: 12px;
+        font-size: 15px;
+        color: $text-gray;
+        display: flex;
+        align-items: center;
+        &::before {
+          content: "•";
+          color: $accent;
+          margin-right: 10px;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+
+  &.is-active {
+    background: $accent;
+    .chevron {
+      transform: rotate(-135deg);
+    }
+    .accordion-item__body {
+      max-height: 1000px; // Mazmunga qarab ochiladi
+    }
+  }
+}
+
+// 4. Team Card Komponenti - Responsiveda muammo bergan joy
+.team-card {
+  &__img-wrapper {
+    position: relative;
+    border-radius: 4px; // Figma dizayndagidek sal qattiqroq burchaklar
+    overflow: hidden;
+    // height: 300px; olib tashlandi, aspect-ratio ishlatamiz
+    aspect-ratio: 1 / 1.2;
+    background: #2a150e;
+    width: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .team-card__socials {
+      position: absolute;
+      inset: 0; // To'liq qoplaydi
+      background: rgba($dark, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      opacity: 0; // Dastlab ko'rinmaydi
+      transition: $transition;
+      backdrop-filter: blur(4px);
+    }
+  }
+
+  &__name {
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    transition: $transition;
+  }
+
+  &:hover {
+    .team-card__img-wrapper {
+      img {
+        transform: scale(1.1);
+      }
+      .team-card__socials {
+        opacity: 1;
+      }
+    }
+    .team-card__name {
+      color: $accent;
+    }
+  }
+}
+
+// 5. Social Links
+.social-link {
+  padding: 10px 20px;
+  border: 1px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 900;
+  transition: $transition;
+
+  &:hover {
+    background: $accent;
+    border-color: $accent;
+    transform: translateY(-3px);
+  }
+}

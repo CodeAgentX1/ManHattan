@@ -1,0 +1,356 @@
+// // O'zgaruvchilar
+// $bg-color: #1a0a05;
+// $accent-color: #ff4d00; // Olovli rang
+// $text-light: #ffffff;
+// $text-muted: #b3a29d;
+// $transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+// .manhattan-cards {
+//   background-color: $bg-color;
+//   padding: 80px 0;
+//   min-height: 100vh;
+//   display: flex;
+//   align-items: center;
+
+//   .container {
+//     max-width: 1200px;
+//     margin: 0 auto;
+//     padding: 0 20px;
+//   }
+
+//   &__wrapper {
+//     display: grid;
+//     grid-template-columns: repeat(3, 1fr);
+//     gap: 30px;
+//     align-items: stretch;
+
+//     // Responsive: Planshetlar uchun 2 ustun
+//     @media (max-width: 992px) {
+//       grid-template-columns: repeat(2, 1fr);
+//     }
+
+//     // Responsive: Telefonlar uchun 1 ustun
+//     @media (max-width: 768px) {
+//       grid-template-columns: 1fr;
+//     }
+//   }
+// }
+
+// .manhattan-card {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   text-align: center;
+//   padding: 40px 20px;
+//   color: $text-light;
+//   border: 1px solid rgba(255, 255, 255, 0.05);
+//   transition: $transition;
+//   position: relative;
+//   overflow: hidden;
+
+//   &:hover {
+//     background: rgba(255, 255, 255, 0.03);
+//     transform: translateY(-10px);
+//     border-color: $accent-color;
+//   }
+
+//   &__badge {
+//     background: #fff;
+//     color: #000;
+//     padding: 5px 15px;
+//     font-size: 12px;
+//     font-weight: 800;
+//     text-transform: uppercase;
+//     border-radius: 4px;
+//     margin-bottom: 30px;
+//   }
+
+//   &__title {
+//     font-size: 42px;
+//     font-weight: 900;
+//     margin-bottom: 25px;
+//     letter-spacing: 2px;
+//   }
+
+//   &__content {
+//     font-size: 15px;
+//     line-height: 1.6;
+//     color: $text-muted;
+//     margin-bottom: 30px;
+
+//     p {
+//       margin-bottom: 15px;
+//       &:last-child {
+//         margin-bottom: 0;
+//       }
+//       @media (max-width: 768px) {
+//         display: none;
+//       }
+//     }
+//     .eu {
+//       @media (max-width: 768px) {
+//         display: block;
+//       }
+//     }
+//   }
+
+//   &__btn {
+//     margin-top: auto;
+//     padding: 12px 35px;
+//     border: 1px solid $accent-color;
+//     color: $text-light;
+//     text-decoration: none;
+//     font-size: 14px;
+//     font-weight: 600;
+//     transition: $transition;
+
+//     &:hover {
+//       background: $accent-color;
+//       box-shadow: 0 0 20px rgba($accent-color, 0.4);
+//     }
+//   }
+
+//   // O'rtadagi rasm uchun maxsus stil
+//   &--image {
+//     padding: 0;
+//     border: none;
+//     min-height: 400px;
+
+//     @media (max-width: 992px) {
+//       grid-column: span 2; // Planshetda rasmni to'liq eniga chiqarish
+//     }
+//     @media (max-width: 768px) {
+//       grid-column: span 1;
+//       order: -1; // Telefonda rasm birinchi tursin
+//     }
+
+//     .manhattan-card__img {
+//       width: 100%;
+//       height: 100%;
+//       object-fit: cover;
+//       transition: transform 0.8s ease;
+//     }
+
+//     &:hover .manhattan-card__img {
+//       transform: scale(1.1);
+//     }
+
+//     .manhattan-card__overlay {
+//       position: absolute;
+//       top: 0;
+//       left: 0;
+//       width: 100%;
+//       height: 100%;
+//       background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+//     }
+//   }
+// }
+
+// ==========================================
+// 1. O'zgaruvchilar (Variables)
+// ==========================================
+$bg-color: #1a0a05;
+$accent-color: #ff4d00;
+$text-light: #ffffff;
+$text-muted: #b3a29d;
+$transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+// ==========================================
+// 2. Animatsiyalar (Keyframes)
+// ==========================================
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ==========================================
+// 3. Section Main Style
+// ==========================================
+.manhattan-cards {
+  background-color: $bg-color;
+  padding: 80px 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  font-family: "Arial", sans-serif; // O'zingizga yoqqan fontni qo'ying
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    align-items: stretch;
+
+    @media (max-width: 992px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// ==========================================
+// 4. Card Style (BEM & Nesting)
+// ==========================================
+.manhattan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  color: $text-light;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: transparent;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+
+  // Hover effekti
+  &:hover {
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateY(-10px);
+    border-color: $accent-color;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  &__badge {
+    background: #fff;
+    color: #000;
+    padding: 6px 18px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+
+  &__title {
+    font-size: clamp(32px, 5vw, 42px); // Responsive font size
+    font-weight: 900;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  &__content {
+    font-size: 15px;
+    line-height: 1.7;
+    color: $text-muted;
+    margin-bottom: 30px;
+    flex-grow: 1; // Tugmani pastga suradi
+
+    p {
+      margin-bottom: 15px;
+      transition: $transition;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      // Mobile uchun yashirish mantiqi
+      @media (max-width: 768px) {
+        display: none;
+
+        &.eu {
+          display: block; // Faqat birinchi paragraph qoladi
+        }
+      }
+    }
+  }
+
+  &__btn {
+    display: inline-block;
+    cursor: pointer;
+    background: transparent;
+    margin-top: auto;
+    padding: 14px 40px;
+    border: 1px solid $accent-color;
+    color: $text-light;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: $transition;
+    outline: none;
+
+    &:hover {
+      background: $accent-color;
+      box-shadow: 0 0 25px rgba($accent-color, 0.5);
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  // ==========================================
+  // 5. Expand (JS orqali) holati
+  // ==========================================
+  &.is-expanded {
+    .manhattan-card__content p {
+      @media (max-width: 768px) {
+        display: block;
+        animation: slideUpFade 0.5s ease forwards;
+      }
+    }
+  }
+
+  // ==========================================
+  // 6. Image Card Maxsus stil
+  // ==========================================
+  &--image {
+    padding: 0;
+    border: none;
+    min-height: 450px;
+
+    @media (max-width: 992px) {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 768px) {
+      grid-column: span 1;
+      order: -1; // Telefonda rasm birinchi tursin
+      min-height: 300px;
+    }
+
+    .manhattan-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    &:hover .manhattan-card__img {
+      transform: scale(1.15);
+    }
+
+    .manhattan-card__overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to bottom,
+        rgba($bg-color, 0.2),
+        rgba($bg-color, 0.8)
+      );
+    }
+  }
+}

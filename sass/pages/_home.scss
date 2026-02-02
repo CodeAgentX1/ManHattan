@@ -1,0 +1,242 @@
+// Ranglar va O'zgaruvchilar
+$bg-black: #050505;
+$sidebar-bg: #1a0f0a;
+$accent: #d4a574;
+$text-white: #ffffff;
+$transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+.hero {
+  background-color: #130805;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+
+  .hero-container {
+    display: flex;
+    flex-direction: row; // Desktopda yonma-yon
+    width: 100%;
+    max-width: 1440px;
+    min-height: 600px;
+    background-color: $sidebar-bg;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  // --- CHAP TOMON: BANNER ---
+  .hero-main-banner {
+    position: relative;
+    flex: 0 0 65%; // 65% kenglikni ushlab turadi
+    overflow: hidden;
+
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: $transition;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.8) 100%
+      );
+    }
+
+    .hero-text-content {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      right: 20px;
+      z-index: 2;
+
+      .hero-label {
+        background: $text-white;
+        color: #000;
+        padding: 8px 16px;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: 1px;
+        display: inline-block;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-transform: uppercase;
+      }
+
+      .hero-title {
+        color: $text-white;
+        font-size: clamp(
+          32px,
+          5vw,
+          64px
+        ); // Ekran o'zgarishiga qarab shrift o'zgaradi
+        font-weight: 900;
+        line-height: 1;
+        text-transform: uppercase;
+        margin: 0;
+      }
+    }
+  }
+
+  // --- O'NG TOMON: SIDEBAR ---
+  .hero-sidebar {
+    flex: 0 0 35%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+
+    .sidebar-tabs {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+      .tab-btn {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 16px;
+        font-weight: 700;
+        padding-bottom: 15px;
+        cursor: pointer;
+        position: relative;
+        transition: $transition;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+
+        &::after {
+          content: "";
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background-color: $text-white;
+          transition: $transition;
+        }
+
+        &.active {
+          color: $text-white;
+          &::after {
+            width: 100%;
+          }
+        }
+
+        &:hover {
+          color: $text-white;
+        }
+      }
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+
+      &.active {
+        display: block;
+      }
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); // Desktopda 2 ta ustun
+      gap: 20px;
+
+      .event-poster {
+        position: relative;
+        overflow: hidden;
+        border-radius: 2px;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: grayscale(20%);
+          transition: $transition;
+        }
+
+        &:hover img {
+          transform: scale(1.1);
+          filter: grayscale(0%);
+        }
+      }
+    }
+  }
+}
+
+// --- RESPONSIVE (10,000$ lik sifat) ---
+
+// Tablet (1024px va undan kichik)
+@media (max-width: 1024px) {
+  .hero {
+    padding: 20px;
+    .hero-container {
+      flex-direction: column; // Ustun shakliga o'tadi
+      height: auto;
+    }
+    .hero-main-banner {
+      flex: 0 0 450px; // Banner balandligi qat'iy
+    }
+    .hero-sidebar {
+      flex: 0 0 auto;
+      .events-grid {
+        grid-template-columns: repeat(
+          3,
+          1fr
+        ); // Tabletda 3 ta ustun chiroyli turadi
+      }
+    }
+  }
+}
+
+// Mobile (768px va undan kichik)
+@media (max-width: 768px) {
+  .hero {
+    padding: 10px;
+    .hero-main-banner {
+      flex: 0 0 350px;
+      .hero-text-content {
+        left: 20px;
+        bottom: 20px;
+      }
+    }
+    .hero-sidebar {
+      padding: 25px 20px;
+      .sidebar-tabs {
+        gap: 20px;
+        .tab-btn {
+          font-size: 14px;
+        }
+      }
+      .events-grid {
+        grid-template-columns: repeat(2, 1fr); // Mobilda yana 2 ta ustun
+        gap: 10px;
+      }
+    }
+  }
+}
+
+// Kichik Mobile (480px)
+@media (max-width: 480px) {
+  .hero-main-banner {
+    flex: 0 0 300px !important;
+  }
+  .hero-title {
+    font-size: 28px !important;
+  }
+}
+
+// Animatsiya
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,402 @@
+// // O'zgaruvchilar
+// $gold: #ff6b00;
+// $dark: #0f0a08;
+// $white: #ffffff;
+// $glass: rgba(255, 255, 255, 0.03);
+// $transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+// .corporate-section {
+//   background-color: $dark;
+//   color: $white;
+//   padding: 80px 20px;
+//   font-family: "Inter", sans-serif;
+
+//   .container {
+//     max-width: 1200px;
+//     margin: 0 auto;
+//   }
+
+//   .corp-header {
+//     text-align: center;
+//     margin-bottom: 70px;
+
+//     .corp-badge {
+//       display: inline-block;
+//       padding: 6px 16px;
+//       border: 1px solid rgba($gold, 0.4);
+//       font-size: 11px;
+//       letter-spacing: 2px;
+//       margin-bottom: 20px;
+//       text-transform: uppercase;
+//     }
+
+//     .corp-title {
+//       font-size: clamp(30px, 6vw, 50px);
+//       font-weight: 900;
+//       letter-spacing: 4px;
+//     }
+//   }
+
+//   .offers-grid {
+//     display: grid;
+//     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+//     gap: 40px;
+//     margin-bottom: 100px;
+
+//     .offer-card {
+//       background: $glass;
+//       border: 1px solid rgba($white, 0.05);
+//       padding: 50px 30px;
+//       text-align: center;
+//       border-radius: 24px;
+//       transition: $transition;
+//       position: relative;
+
+//       &:hover {
+//         transform: translateY(-12px);
+//         background: rgba($white, 0.07);
+//         border-color: $gold;
+//         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+//         .icon-box {
+//           color: $gold;
+//           transform: scale(1.1);
+//         }
+
+//         .btn-primary {
+//           background: $gold;
+//           box-shadow: 0 0 20px rgba($gold, 0.4);
+//         }
+//       }
+
+//       .icon-box {
+//         width: 70px;
+//         height: 70px;
+//         margin: 0 auto 30px;
+//         color: rgba($white, 0.9);
+//         transition: $transition;
+//       }
+
+//       .offer-name {
+//         font-size: 22px;
+//         margin-bottom: 15px;
+//       }
+
+//       .offer-price {
+//         font-size: 18px;
+//         margin-bottom: 10px;
+//         span {
+//           font-size: 32px;
+//           font-weight: 800;
+//           color: $gold;
+//         }
+//       }
+
+//       .offer-info {
+//         font-size: 14px;
+//         opacity: 0.6;
+//         margin-bottom: 30px;
+//       }
+
+//       .btn-primary {
+//         background: transparent;
+//         border: 1px solid $gold;
+//         color: $white;
+//         padding: 12px 35px;
+//         border-radius: 50px;
+//         cursor: pointer;
+//         transition: $transition;
+//         font-weight: 600;
+//       }
+//     }
+//   }
+
+//   .benefits-block {
+//     max-width: 800px;
+//     margin: 0 auto;
+//     text-align: center;
+
+//     .benefits-title {
+//       font-size: 26px;
+//       letter-spacing: 3px;
+//       margin-bottom: 40px;
+//       color: rgba($white, 0.9);
+//     }
+
+//     .benefits-list {
+//       list-style: none;
+//       padding: 0;
+//       text-align: left;
+
+//       li {
+//         position: relative;
+//         padding: 15px 0 15px 35px;
+//         border-bottom: 1px solid rgba($white, 0.05);
+//         font-size: 17px;
+//         transition: 0.3s;
+
+//         &::before {
+//           content: "■";
+//           position: absolute;
+//           left: 0;
+//           color: $gold;
+//           font-size: 20px;
+//         }
+
+//         &:hover {
+//           color: $gold;
+//           padding-left: 45px;
+//         }
+//       }
+//     }
+//   }
+// }
+
+// // MOBILE VERSION (Yorvoradigan qismi)
+// @media (max-width: 768px) {
+//   .corporate-section {
+//     padding: 50px 15px;
+
+//     .corp-header .corp-title {
+//       font-size: 32px;
+//     }
+
+//     .offers-grid {
+//       gap: 20px;
+//     }
+
+//     .offer-card {
+//       padding: 40px 20px;
+//     }
+//   }
+// }
+
+
+// 1. O'zgaruvchilar (Premium Palitra)
+$gold: #ff6b00;
+$gold-light: #ff8533;
+$dark-bg: #0f0a08;
+$card-bg: rgba(255, 255, 255, 0.03);
+$text-main: #ffffff;
+$text-dim: rgba(255, 255, 255, 0.6);
+$transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+// 2. Mixins (Kod tozaligi uchun)
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// 3. Asosiy Section
+.corporate-section {
+    background-color: $dark-bg;
+    color: $text-main;
+    padding: 100px 20px;
+    font-family: 'Inter', 'Montserrat', sans-serif;
+    overflow-x: hidden;
+
+    .container-1 {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    // Header qismi
+    .corp-header {
+        text-align: center;
+        margin-bottom: 80px;
+
+        .corp-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid rgba($gold, 0.3);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: $gold;
+            border-radius: 2px;
+        }
+
+        .corp-title {
+            font-size: clamp(28px, 8vw, 56px); // Ekran kattalashgan sari o'zgaradi
+            font-weight: 800;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+    }
+
+    // GRID TIZIMI (Mana shu yerda 200px gacha tushadigan qildim)
+    .offers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); // 200px gacha kichrayadi
+        gap: 30px;
+        margin-bottom: 100px;
+
+        .offer-card {
+            background: $card-bg;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: $transition;
+            position: relative;
+            cursor: pointer;
+            backdrop-filter: blur(10px); // Shishasimon effekt
+
+            // Hover effekti - Dunyodagi eng zo'r saytlardagidek
+            &:hover {
+                transform: translateY(-15px);
+                border-color: rgba($gold, 0.6);
+                background: rgba(255, 255, 255, 0.06);
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 
+                            0 0 15px rgba($gold, 0.1);
+
+                .icon-box {
+                    transform: scale(1.15) rotate(5deg);
+                    color: $gold;
+                    filter: drop-shadow(0 0 10px rgba($gold, 0.5));
+                }
+
+                .btn-primary {
+                    background: $gold;
+                    color: #000;
+                    box-shadow: 0 0 25px $gold;
+                }
+            }
+
+            .icon-box {
+                width: 65px;
+                height: 65px;
+                margin: 0 auto 30px;
+                color: #fff;
+                transition: $transition;
+
+                .svg-icon {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            .offer-name {
+                font-size: clamp(18px, 4vw, 24px);
+                margin-bottom: 15px;
+                font-weight: 600;
+            }
+
+            .offer-price {
+                font-size: 16px;
+                margin-bottom: 5px;
+                color: $text-dim;
+
+                span {
+                    font-size: clamp(24px, 5vw, 34px);
+                    font-weight: 800;
+                    color: #fff;
+                    margin: 0 5px;
+                }
+            }
+
+            .offer-info {
+                font-size: 13px;
+                color: rgba($text-dim, 0.7);
+                margin-bottom: 35px;
+                min-height: 40px;
+            }
+
+            .btn-primary {
+                background: transparent;
+                border: 2px solid $gold;
+                color: $gold;
+                padding: 14px 28px;
+                border-radius: 50px;
+                font-weight: 700;
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                transition: $transition;
+            }
+        }
+    }
+
+    // Nega biz? qismi
+    .benefits-block {
+        max-width: 900px;
+        margin: 0 auto;
+
+        .benefits-title {
+            text-align: center;
+            font-size: clamp(22px, 5vw, 32px);
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+
+            li {
+                display: flex;
+                align-items: flex-start;
+                gap: 15px;
+                font-size: clamp(15px, 3vw, 18px);
+                padding: 20px;
+                background: rgba(255,255,255, 0.02);
+                border-radius: 12px;
+                transition: 0.3s;
+
+                &::before {
+                    content: '■';
+                    color: $gold;
+                    font-size: 20px;
+                    line-height: 1;
+                }
+
+                &:hover {
+                    background: rgba($gold, 0.08);
+                    transform: translateX(10px);
+                    color: $gold-light;
+                }
+            }
+        }
+    }
+}
+
+// 4. FULL MOBILE OPTIMIZATION (Eng muhim joyi)
+@media (max-width: 480px) {
+    .corporate-section {
+        padding: 60px 15px;
+
+        .offers-grid {
+            grid-template-columns: 1fr; // Mobilda bitta ustun
+            gap: 20px;
+        }
+
+        .offer-card {
+            padding: 30px 15px;
+            
+            .icon-box {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 20px;
+            }
+        }
+
+        .benefits-list li {
+            padding: 15px;
+            font-size: 14px;
+        }
+    }
+}
+
+// Planshetlar uchun 2 ustun
+@media (min-width: 481px) and (max-width: 992px) {
+    .offers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

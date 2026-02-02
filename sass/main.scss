@@ -1,0 +1,48 @@
+// ===================================
+// MANHATTAN - MAIN SCSS FILE
+// ===================================
+// 7.1 Architecture Pattern
+
+// 01. VENDOR
+@use "../sass/vendors/bootstrap";
+@use "../sass/vendors/jquery-ui";
+
+// 02. UTILS (Must be first)
+@use "../sass/utils/variables";
+@use "../sass/utils/functions";
+@use "../sass/utils/mixins";
+@use "../sass/utils/helpers";
+
+// // 03. BASE
+@use "../sass/base/reset";
+@use "../sass/base/typography";
+
+// 04. LAYOUT
+@use "../sass/layout/navigation";
+@use "../sass/layout/grid";
+@use "../sass/layout/header";
+@use "../sass/layout/footer";
+@use "../sass/layout/sidebar";
+@use "../sass/layout/forms";
+
+// 05. COMPONENTS
+@use "../sass/components/buttons";
+@use "../sass/components/carousel";
+@use "../sass/components/cover";
+@use "../sass/components/dropdown";
+
+// // 06. PAGES
+@use "../sass/pages/home";
+@use "../sass/pages/sections/afisha";
+@use "../sass/pages/content";
+@use "../sass/pages/gallery";
+@use "../sass/pages/contact";
+@use "../sass/pages/sections/events";
+@use "../sass/pages/sections/hero";
+@use "../sass/pages/sections/index-menu";
+@use "../sass/pages/sections/manhattan-cards";
+@use "../sass/pages/sections/texrayder";
+
+// // 07. THEMES
+@use "../sass/themes/theme";
+@use "../sass/themes/admin";

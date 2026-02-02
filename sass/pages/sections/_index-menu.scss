@@ -1,0 +1,531 @@
+// /// 1. O'zgaruvchilar
+// $orange: #d16527;
+// $dark-bg: #120b09;
+// $white: #ffffff;
+// $gray: #a5a5a5;
+// $transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+// .kitchen-section {
+//   background-color: $dark-bg;
+//   padding: 100px 0;
+//   overflow: hidden;
+//   font-family: "Montserrat", sans-serif;
+//   position: relative;
+
+//   .container {
+//     max-width: 1320px;
+//     margin: 0 auto;
+//     padding: 0 15px;
+//   }
+
+//   .kitchen-carousel {
+//     position: relative;
+//     padding: 0 60px;
+
+//     @media (max-width: 600px) {
+//       padding: 0;
+//     }
+
+//     .carousel-flex .nav-btn.desktop-nav {
+//       position: absolute;
+//       top: 50%;
+//       transform: translateY(-50%);
+//       background: $orange;
+//       border: 1px solid rgba($white, 0.1);
+//       width: 55px;
+//       height: 55px;
+//       color: $white;
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//       cursor: pointer;
+//       z-index: 10;
+//       transition: $transition;
+//       border-radius: 50%;
+//       font-size: 24px;
+
+//       &:hover {
+//         background: $white;
+//         color: $orange;
+//       }
+
+//       &.prev {
+//         left: 0;
+//       }
+//       &.next {
+//         right: 0;
+//       }
+
+//       @media (max-width: 600px) {
+//         display: none !important;
+//       }
+//     }
+//   }
+
+//   .carousel-viewport {
+//     overflow: hidden;
+//     border-radius: 8px;
+//   }
+
+//   .carousel-track {
+//     display: flex;
+//     transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+//   }
+
+//   .menu-slide {
+//     min-width: 100%;
+
+//     .menu-grid {
+//       display: grid;
+//       grid-template-columns: repeat(2, 1fr);
+//       gap: 30px 50px;
+//       padding: 10px;
+
+//       @media (max-width: 992px) {
+//         gap: 20px;
+//       }
+
+//       @media (max-width: 500px) {
+//         grid-template-columns: repeat(2, 1fr);
+//         gap: 10px;
+//         padding: 5px;
+//       }
+//     }
+//   }
+
+//   // --- FOOD CARD LOGIKASI ---
+//   .food-card {
+//     display: flex;
+//     align-items: center;
+//     gap: 20px;
+//     padding: 15px;
+//     transition: $transition;
+//     border-radius: 12px;
+//     position: relative;
+//     background: rgba($white, 0.02);
+
+//     &__img-box {
+//       width: 140px;
+//       height: 140px;
+//       flex-shrink: 0;
+//       overflow: hidden;
+//       border-radius: 10px;
+
+//       img {
+//         width: 100%;
+//         height: 100%;
+//         object-fit: cover;
+//         transition: $transition;
+//       }
+//     }
+
+//     &__info {
+//       flex-grow: 1;
+
+//       .food-card__top {
+//         display: flex;
+//         justify-content: space-between;
+//         align-items: center;
+//         margin-bottom: 8px;
+//       }
+
+//       .food-card__name {
+//         color: $white;
+//         font-size: 18px;
+//         font-weight: 700;
+//         margin: 0;
+//       }
+
+//       .food-card__price {
+//         color: $orange;
+//         font-weight: 800;
+//         border: 1px solid rgba($orange, 0.5);
+//         padding: 4px 10px;
+//         border-radius: 4px;
+//         white-space: nowrap;
+//       }
+
+//       .food-card__weight {
+//         color: rgba($orange, 0.8);
+//         font-size: 13px;
+//         display: block;
+//         margin-bottom: 8px;
+//       }
+
+//       .food-card__desc {
+//         color: $gray;
+//         font-size: 14px;
+//         line-height: 1.4;
+//         margin: 0;
+//       }
+//     }
+
+//     // --- MOBILE REJIM (Faqat 500px dan pastda hover effekti rasm ustida bo'ladi) ---
+//     @media (max-width: 500px) {
+//       padding: 0;
+//       flex-direction: column;
+//       aspect-ratio: 1 / 1;
+//       gap: 0;
+
+//       &__img-box {
+//         width: 100%;
+//         height: 100%;
+//         border-radius: 8px;
+//       }
+
+//       &__info {
+//         position: absolute;
+//         top: 0;
+//         left: 0;
+//         width: 100%;
+//         height: 100%;
+//         background: rgba(0, 0, 0, 0.8);
+//         display: flex;
+//         flex-direction: column;
+//         justify-content: center;
+//         align-items: center;
+//         text-align: center;
+//         padding: 15px;
+//         opacity: 0; // Yashirin
+//         transition: opacity 0.4s ease;
+//         backdrop-filter: blur(4px);
+//         z-index: 2;
+
+//         .food-card__top {
+//           flex-direction: column;
+//           gap: 8px;
+//         }
+
+//         .food-card__desc {
+//           display: none; // Kichik ekranda matn sig'maydi
+//         }
+
+//         .food-card__name {
+//           font-size: 14px;
+//         }
+//       }
+
+//       // Mobil hover/tap effekti
+//       &:hover &__info,
+//       &:active &__info {
+//         opacity: 1;
+//       }
+
+//       &:hover &__img-box img {
+//         transform: scale(1.1);
+//       }
+//     }
+
+//     // Desktop Hover (501px dan tepada oddiy effekt)
+//     @media (min-width: 501px) {
+//       &:hover {
+//         background: rgba($white, 0.05);
+//         transform: translateY(-5px);
+
+//         .food-card__img-box img {
+//           transform: scale(1.08);
+//         }
+//       }
+//     }
+//   }
+
+//   // Mobile Bottom Nav
+//   .floating-nav {
+//     display: none;
+//     justify-content: center;
+//     align-items: center;
+//     gap: 20px;
+//     margin-top: 30px;
+
+//     @media (max-width: 600px) {
+//       display: flex;
+//     }
+
+//     .nav-btn {
+//       background: $orange;
+//       color: $white;
+//       border: none;
+//       width: 45px;
+//       height: 45px;
+//       border-radius: 50%;
+//       font-size: 20px;
+//       cursor: pointer;
+//     }
+
+//     .nav-status {
+//       color: $white;
+//       font-weight: 700;
+//       font-size: 16px;
+//     }
+//   }
+// }
+
+/// 1. O'zgaruvchilar
+$orange: #d16527;
+$dark-bg: #120b09;
+$white: #ffffff;
+$gray: #a5a5a5;
+$transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+.kitchen-section {
+  background-color: $dark-bg;
+  padding: 80px 0;
+  overflow: hidden;
+  font-family: "Montserrat", sans-serif;
+  position: relative;
+
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .kitchen-carousel {
+    position: relative;
+    padding: 0 60px;
+
+    @media (max-width: 600px) {
+      padding: 0;
+    }
+
+    .carousel-flex .nav-btn.desktop-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: $orange;
+      border: none;
+      width: 55px;
+      height: 55px;
+      color: $white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: $transition;
+      border-radius: 50%;
+      font-size: 24px;
+
+      &:hover {
+        background: $white;
+        color: $orange;
+      }
+
+      &.prev {
+        left: 0;
+      }
+      &.next {
+        right: 0;
+      }
+
+      @media (max-width: 600px) {
+        display: none !important;
+      }
+    }
+  }
+
+  .carousel-viewport {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .menu-slide {
+    min-width: 100%;
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px 50px;
+      padding: 10px;
+
+      @media (max-width: 500px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 5px;
+      }
+    }
+  }
+
+  // --- FOOD CARD LOGIKASI ---
+  .food-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 15px;
+    transition: $transition;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+
+    &__img-box {
+      width: 140px;
+      height: 140px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 10px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: $transition;
+      }
+    }
+
+    &__info {
+      flex-grow: 1;
+      .food-card__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5px;
+      }
+      .food-card__name {
+        color: $white;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0;
+      }
+      .food-card__price {
+        color: $orange;
+        font-weight: 800;
+        border: 1px solid rgba($orange, 0.5);
+        padding: 4px 10px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+      .food-card__weight {
+        color: rgba($orange, 0.8);
+        font-size: 13px;
+        display: block;
+        margin: 5px 0;
+      }
+      .food-card__desc {
+        color: $gray;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+    }
+
+    // --- MOBILE REJIM (Faqat 500px dan pastda) ---
+    @media (max-width: 500px) {
+      padding: 0;
+      flex-direction: column;
+      aspect-ratio: 1 / 1;
+
+      &__img-box {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+      }
+
+      &__info {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        backdrop-filter: blur(4px);
+        z-index: 5;
+
+        .food-card__top {
+          flex-direction: column;
+          gap: 5px;
+        }
+        .food-card__desc {
+          display: none;
+        }
+        .food-card__name {
+          font-size: 14px;
+        }
+      }
+
+      &:hover &__info,
+      &:active &__info {
+        opacity: 1;
+      }
+
+      &:hover &__img-box img {
+        transform: scale(1.1);
+      }
+    }
+
+    // Desktop Hover
+    @media (min-width: 501px) {
+      &:hover {
+        background: rgba($white, 0.05);
+        transform: translateY(-5px);
+        .food-card__img-box img {
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+
+  // --- QOTIB TURADIGAN MOBILE NAVIGATSIYA ---
+  .floating-nav {
+    display: none;
+
+    @media (max-width: 600px) {
+      display: flex;
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      z-index: 1000;
+      background: rgba($dark-bg, 0.9);
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 1px solid rgba($orange, 0.4);
+      backdrop-filter: blur(10px);
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+
+      &.visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+        pointer-events: auto;
+      }
+    }
+
+    .nav-btn {
+      background: $orange;
+      color: white;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-status {
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+      min-width: 40px;
+      text-align: center;
+    }
+  }
+}

@@ -1,0 +1,116 @@
+$accent: #ff4d00;
+$dark: #0f0502; // Yanayam to'qroq, qimmatroq rang
+$gray: rgba(255, 255, 255, 0.6);
+$transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+.footer {
+  background-color: $dark;
+  padding: 100px 0 40px;
+  color: #fff;
+  border-top: 1px solid rgba($accent, 0.1);
+
+  &__top {
+    text-align: center;
+    margin-bottom: 60px;
+
+    .footer__badge {
+      background: #fff;
+      color: #000;
+      padding: 5px 15px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .footer__title {
+      font-size: clamp(32px, 8vw, 56px);
+      font-weight: 900;
+      margin-top: 20px;
+    }
+  }
+
+  &__main {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; // Xarita kengroq
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 50px;
+    border-radius: 4px; // Figma dizayndagi kvadratik stil
+    position: relative;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+      padding: 30px;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    .info-block {
+      h3 {
+        font-size: 14px;
+        color: $accent;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+      }
+      p,
+      .hover-link {
+        font-size: 16px;
+        line-height: 1.5;
+        color: #fff;
+        text-decoration: none;
+        display: inline-block;
+        transition: $transition;
+      }
+
+      .hover-link:hover {
+        color: $accent;
+        transform: translateX(10px); // Silliq surilish
+      }
+    }
+  }
+
+  &__divider {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 10px 0;
+  }
+
+  &__map {
+    height: 450px;
+    border: 1px solid rgba($accent, 0.3);
+    filter: grayscale(1) invert(0.9) contrast(1.2); // Xaritani Dark Mode-ga o'tkazish
+    transition: $transition;
+    border-radius: 4px;
+    overflow: hidden;
+
+    &:hover {
+      filter: grayscale(0) invert(0); // Ustiga borganda rangli bo'ladi (BOMBA!)
+      border-color: $accent;
+    }
+
+    @media (max-width: 600px) {
+      height: 300px;
+    }
+  }
+
+  &__bottom {
+    margin-top: 60px;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 12px;
+    color: $gray;
+
+    @media (max-width: 600px) {
+      flex-direction: column;
+      gap: 15px;
+      text-align: center;
+    }
+  }
+}

@@ -1,0 +1,280 @@
+// 1. O'zgaruvchilar (Luxury Palette)
+$gold: #ff6b00;
+$dark-bg: #0f0a08;
+$card-bg: #1a120f;
+$input-bg: rgba(255, 255, 255, 0.03);
+$text-white: #ffffff;
+$text-muted: rgba(255, 255, 255, 0.6);
+$transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+// 2. Asosiy Section Styles
+.contact-section {
+  background-color: $dark-bg;
+  color: $text-white;
+  padding: 100px 0;
+  font-family: "Inter", "Montserrat", sans-serif;
+  overflow-x: hidden;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  // --- INFO CARDS BLOCK ---
+  .contact-info-grid {
+    display: grid;
+    // 200px gacha siqilishni ta'minlovchi elastik grid
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+
+    .info-card {
+      background: $card-bg;
+      padding: 40px 30px;
+      border-radius: 24px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: $transition;
+      position: relative;
+
+      &.active,
+      &:hover {
+        border-color: rgba($gold, 0.5);
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+        .info-icon {
+          color: $gold;
+          filter: drop-shadow(0 0 10px rgba($gold, 0.4));
+        }
+      }
+
+      .info-icon {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 20px;
+        color: $text-white;
+        transition: $transition;
+
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      h3 {
+        font-size: 22px;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+      }
+
+      p {
+        color: $text-muted;
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 5px 0;
+      }
+    }
+  }
+
+  // --- BOOKING FORM WRAPPER ---
+  .booking-wrapper {
+    display: flex;
+    flex-wrap: wrap; // Mobilda ustunma-ustun bo'lish uchun
+    background: $card-bg;
+    border-radius: 32px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    // Form qismi
+    .form-container {
+      flex: 1.2;
+      min-width: min(100%, 350px);
+      padding: 60px;
+
+      .form-header {
+        margin-bottom: 40px;
+
+        .form-badge {
+          color: $gold;
+          text-transform: uppercase;
+          font-size: 11px;
+          letter-spacing: 2px;
+          display: block;
+          margin-bottom: 10px;
+        }
+
+        h2 {
+          font-size: clamp(24px, 4vw, 36px);
+          margin-bottom: 15px;
+        }
+        p {
+          color: $text-muted;
+          font-size: 15px;
+        }
+      }
+
+      .premium-form {
+        .input-row {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 25px;
+          margin-bottom: 25px;
+        }
+
+        .input-group {
+          position: relative;
+          margin-bottom: 25px;
+
+          &.full-width {
+            width: 100%;
+          }
+
+          input,
+          select,
+          textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 0;
+            color: $text-white;
+            font-size: 16px;
+            outline: none;
+            transition: $transition;
+
+            &:focus {
+              border-bottom-color: $gold;
+              ~ label {
+                transform: translateY(-20px);
+                font-size: 12px;
+                color: $gold;
+              }
+            }
+
+            // Input to'la bo'lganda label tepada qolishi uchun
+            &:not(:placeholder-shown) ~ label {
+              transform: translateY(-20px);
+              font-size: 12px;
+            }
+          }
+
+          label {
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: $text-muted;
+            pointer-events: none;
+            transition: $transition;
+          }
+
+          select {
+            cursor: pointer;
+            option {
+              background: $card-bg;
+            }
+          }
+        }
+
+        .submit-btn {
+          width: 100%;
+          padding: 18px;
+          background: $gold;
+          border: none;
+          border-radius: 12px;
+          color: #000;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          cursor: pointer;
+          transition: $transition;
+          margin-top: 20px;
+
+          &:hover {
+            box-shadow: 0 10px 30px rgba($gold, 0.4);
+            transform: translateY(-3px);
+          }
+        }
+      }
+    }
+
+    // Map qismi
+    .map-visual {
+      flex: 0.8;
+      min-width: min(100%, 350px);
+      min-height: 400px;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://media.gettyimages.com/id/1392356345/photo/city-street-map.jpg?s=612x612&w=gi&k=20&c=fVT46ESQrcTUJZA4HYuu0NRIGiqZh1s4AxAKijs0yf0=");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .map-overlay {
+        text-align: center;
+        .location-dot {
+          width: 20px;
+          height: 20px;
+          background: $gold;
+          border-radius: 50%;
+          margin: 0 auto 20px;
+          box-shadow: 0 0 0 10px rgba($gold, 0.2);
+          animation: pulse 2s infinite;
+        }
+        .map-btn {
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid #fff;
+          color: #fff;
+          padding: 10px 25px;
+          backdrop-filter: blur(10px);
+          cursor: pointer;
+          transition: 0.3s;
+          &:hover {
+            background: #fff;
+            color: #000;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 3. ANIMATIONS
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba($gold, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba($gold, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba($gold, 0);
+  }
+}
+
+// 4. RESPONSIVE YORVORADIGAN QISMI
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 60px 0;
+    .form-container {
+      padding: 40px 20px !important;
+    }
+    .map-visual {
+      min-height: 300px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-section {
+    .contact-info-grid {
+      grid-template-columns: 1fr; // Mobilda bitta ustun
+    }
+    .booking-wrapper {
+      border-radius: 15px; // Kichik ekranlarda kichikroq radius
+    }
+  }
+}
